@@ -14,7 +14,7 @@ export function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <ul className="flex items-center gap-10">
+    <ul className="flex items-center gap-6 lg:gap-10">
       {primaryNav.map((item) => {
         const active = isActive(pathname, item.href);
         return (

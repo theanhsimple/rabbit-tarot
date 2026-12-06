@@ -34,6 +34,7 @@ On Windows (no POSIX env syntax), set `CONTENT_SOURCE=mock` in `.env.local` and 
 | `/postcard/[slug]` | Breadcrumb, custom 16:9 player, details, credit, up to 3 related |
 | `/search` | Debounced, ≥ 2 characters, accent-insensitive search over title and description; `?q=` in the URL |
 | `/about` | Editorial About page |
+| `/a-little-game-for-two` | A Little Game for Two: private 20-day journey for two players (see below) |
 | not found | Custom 404 (real 404 status for unknown, draft and private postcards via `src/proxy.ts`) |
 
 Library URL contract: `?q=…&category=<slug>&mood=<slug>&mood=<slug>&sort=newest|oldest|featured`.
@@ -86,3 +87,51 @@ public/images/            postcard frames, editorial photographs
 ```
 
 Design tokens live in `src/app/globals.css` (`:root` brand tokens mapped into Tailwind via `@theme`).
+
+## A Little Game for Two
+
+A private 20-day journey for two people (05/12 → 24/12/2026, Asia/Ho_Chi_Minh), inside the site's
+header, footer and design tokens. The landing part of `/a-little-game-for-two` is public (and `noindex`);
+the journey itself needs an invitation.
+
+| Piece | Where |
+| --- | --- |
+| 20 missions (official content) | `src/lib/game/missions.ts` |
+| Schedule & catch-up engine (pure, tested) | `src/lib/game/schedule.ts`, `tests/schedule.test.ts` |
+| Validation | `src/lib/game/validation.ts` |
+| Access, privacy rules, uploads | `src/lib/game/session.ts`, `src/lib/game/service.ts` |
+| Stores | `src/lib/game/store/` (`supabase` for production, `file` for local dev) |
+| Server actions / routes | `src/app/a-little-game-for-two/` (`actions.ts`, `join/`, `media/`) |
+| UI | `src/components/game/` |
+| Database | `supabase/migrations/20261206000000_little_game.sql` |
+
+**Rules the code enforces**
+
+- Mission N opens at 22:00 on 05/12 + (N−1). On its date it is today's mission; once the date has passed
+  unanswered it becomes *chơi bù* (catch-up). The card shows the oldest catch-up first, then today's.
+  Nothing is reset, deleted or completed automatically. On 24/12 Day 20 always leads and the recap shows.
+- One progress row and one check-in per player per mission (unique constraint): no duplicate completions.
+- Check-ins are only what the player sends; charts show gaps for missing days, never zero.
+- The other player always sees *which* missions are done. Answers, photos, voice notes and check-ins
+  are visible to them only when the owner turns sharing on; the joint chart needs both.
+- Access: invitation link `/a-little-game-for-two/join?code=…` or code entry → httpOnly cookie. Only the
+  sha256 of a code is stored. Player 01 (owner) can issue a new code or revoke Player 02.
+- Media: content-sniffed (JPG/PNG/WebP/GIF, WebM/M4A/MP3/OGG/WAV), ≤ 8/10 MB, private bucket, streamed by an
+  authenticated route with byte ranges. No public URLs.
+- 22:00 reminder: an in-app banner while the page is open, an optional browser notification the player
+  turns on (only while a tab is open; there is no push server), and a "welcome back" banner otherwise.
+
+**Set up with Supabase (once)**
+
+1. In the Supabase dashboard → SQL Editor, run `supabase/migrations/20261206000000_little_game.sql`
+   (or `npx supabase db push` with the CLI linked). It creates the tables (RLS on, no policies: only the
+   server's service-role key can read them), the private `game-media` bucket and the 20 missions.
+2. Make sure the deployment has `NEXT_PUBLIC_SUPABASE_URL` (or `SUPABASE_URL`) and
+   `SUPABASE_SERVICE_ROLE_KEY`. The Vercel ↔ Supabase integration adds them.
+3. Create the game and the two invitations (codes are printed once):
+   `vercel env pull .env.local && npm run game:setup -- --me "Tên 1" --you "Tên 2" --site https://your-site`.
+   Replace a lost code with `npm run game:setup -- --new-code player_02`.
+
+**Local development**: `npm run game:setup -- --me A --you B` uses the file store, then `npm run dev`.
+Try other dates with `GAME_NOW=2026-12-24T22:30:00+07:00 npm run dev` (ignored in production).
+Tests: `npm test`.

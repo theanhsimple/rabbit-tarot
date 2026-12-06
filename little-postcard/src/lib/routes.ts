@@ -4,6 +4,7 @@ import { toSearchParams, type LibraryQuery } from "@/lib/video-query";
 export const routes = {
   home: "/",
   about: "/about",
+  game: "/a-little-game-for-two",
   library(query: Partial<LibraryQuery> = {}) {
     const params = toSearchParams(query).toString();
     return params ? `/library?${params}` : "/library";

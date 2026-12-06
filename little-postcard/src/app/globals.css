@@ -34,6 +34,22 @@
   --ring: var(--accent);
   --radius: 0.25rem;
 
+  /*
+   * A Little Game for Two — journal accents, used only on that page.
+   * Text keeps the site's --foreground / --muted for contrast; these
+   * colours are surfaces, fills and chart series.
+   */
+  --game-ivory: #f8f6f1;
+  --game-ink: #292824;
+  --game-secondary: #88847d;
+  --game-warm: #ddae91;
+  --game-peach: #f3e5da;
+  --game-green: #a9b7a1;
+  --game-blue: #b7c5d3;
+  /* chart series (≥ 3:1 against ivory); never good/bad colours */
+  --series-me: #b07a58;
+  --series-you: #637f99;
+
   /* layout */
   --header-height: 64px;
   --container-max: 1280px;
@@ -78,6 +94,15 @@
   --color-destructive: var(--destructive);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-game-ivory: var(--game-ivory);
+  --color-game-ink: var(--game-ink);
+  --color-game-secondary: var(--game-secondary);
+  --color-game-warm: var(--game-warm);
+  --color-game-peach: var(--game-peach);
+  --color-game-green: var(--game-green);
+  --color-game-blue: var(--game-blue);
+  --color-series-me: var(--series-me);
+  --color-series-you: var(--series-you);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-cormorant), "Times New Roman", serif;
@@ -109,6 +134,8 @@
 
   --animate-rise: rise 0.9s var(--ease-out-soft) both;
   --animate-page-in: page-in 0.5s var(--ease-out-soft) both;
+  --animate-moment-saved: moment-saved 3.2s var(--ease-out-soft) both;
+  --animate-seal: seal 0.6s var(--ease-out-soft) both;
 }
 
 @keyframes rise {
@@ -119,6 +146,33 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes moment-saved {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  18%,
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes seal {
+  from {
+    transform: scale(0.6) rotate(-12deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
   }
 }
 
@@ -286,6 +340,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* the "moment saved" note simply appears, then unmounts on its own */
+  .animate-moment-saved,
+  .animate-seal {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {
