@@ -1,6 +1,5 @@
 /* Rabbit Tarot — trang lập lá số Tử Vi.
-   Lá số tính bằng tu-vi-engine.js ngay trên trình duyệt. Phần luận giải đầy đủ đi qua máy chủ
-   RT_TUVI_API (worker/): tạo đơn → mã QR chuyển khoản → SePay báo tiền về → máy chủ viết bài. */
+   Lá số tính bằng tu-vi-engine.js ngay trên trình duyệt; không gửi dữ liệu đi đâu. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -8,7 +7,6 @@
   const POS = {5: [1, 1], 6: [1, 2], 7: [1, 3], 8: [1, 4], 9: [2, 4], 10: [3, 4], 11: [4, 4], 0: [4, 3], 1: [4, 2], 2: [4, 1], 3: [3, 1], 4: [2, 1]};
   const BRIGHT = {M: 'miếu', V: 'vượng', 'Đ': 'đắc', B: 'bình', H: 'hãm'};
   const HOA = {'Lộc': 'loc', 'Quyền': 'quyen', 'Khoa': 'khoa', 'Kỵ': 'ky'};
-  const API = (window.RT_TUVI_API || '').replace(/\/+$/, '');
   const ZALO = '/#zalo';
 
   const form = $('#tvForm'), err = $('#tvFormErr');
@@ -142,144 +140,14 @@
     return i;
   }
 
-  /* ---------------- paid reading ---------------- */
-  const pay = $('#tvPay');
-  const fmt = n => Number(n).toLocaleString('vi-VN') + 'đ';
-  const keyOf = i => [i.nam, i.thang, i.ngay, i.gio, i.gioiTinh, i.amLich ? 1 : 0, i.thangNhuan ? 1 : 0].join('-');
-  const store = {
-    get: () => { try { return JSON.parse(localStorage.getItem('rt-tuvi-orders') || '{}'); } catch { return {}; } },
-    put(k, v) { const all = store.get(); all[k] = v; try { localStorage.setItem('rt-tuvi-orders', JSON.stringify(all)); } catch {} },
-  };
-  let pollTimer = null;
-
+  /* ---------------- luận giải chi tiết qua Zalo ---------------- */
   function renderPay() {
-    clearTimeout(pollTimer);
-    $('#tvRead').hidden = true;
-    if (!API) {
-      pay.innerHTML = `<div class="tv-offer"><div><h3>Luận giải chi tiết cho lá số này</h3>
-        <p>Rabbit Tarot đọc trọn lá số và viết riêng cho bạn mười chủ đề, kèm đại vận và hai năm tới.</p></div>
-        <a class="btn btn-primary" href="${ZALO}">Đặt luận giải qua Zalo</a></div>`;
-      return;
-    }
-    const q = new URLSearchParams(location.search);
-    const saved = store.get()[keyOf(input)];
-    const order = q.get('don') && q.get('k') ? {id: q.get('don'), token: q.get('k')} : saved;
-    if (order) return track(order);
-    pay.innerHTML = `<div class="tv-offer"><div><h3>Luận giải đầy đủ · 50.000đ</h3>
-      <p>Khoảng 2.000 từ, viết riêng cho lá số này. Chuyển khoản bằng mã QR, bài luận giải tự hiện ra sau khi tiền về, thường trong vòng một phút. Bạn lưu được đường link để đọc lại.</p></div>
-      <div class="tv-offer-act"><button class="btn btn-primary" type="button" id="tvBuy">Xem luận giải đầy đủ</button><p class="err" role="alert"></p></div></div>`;
-    $('#tvBuy').addEventListener('click', buy);
-  }
-
-  async function buy(e) {
-    const btn = e.currentTarget, perr = btn.parentNode.querySelector('.err');
-    btn.disabled = true; btn.textContent = 'Đang tạo đơn…'; perr.textContent = '';
-    try {
-      const r = await fetch(API + '/orders', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({input})});
-      const d = await r.json();
-      if (!r.ok) throw new Error(d.error || 'Chưa tạo được đơn.');
-      const order = {id: d.id, token: d.token, qr: d.qr, bank: d.bank, amount: d.amount};
-      store.put(keyOf(input), order);
-      track(order);
-    } catch (ex) {
-      perr.textContent = ex.message || 'Chưa tạo được đơn, bạn thử lại nhé.';
-      btn.disabled = false; btn.textContent = 'Xem luận giải đầy đủ';
-    }
-  }
-
-  function orderLink(o) {
-    const q = new URLSearchParams(location.search);
-    q.set('don', o.id); q.set('k', o.token);
-    return location.origin + location.pathname + '?' + q.toString() + '#luan-giai';
-  }
-
-  function showQr(o) {
-    const link = orderLink(o);
-    pay.innerHTML = `<div class="tv-qr">
-      ${o.qr ? `<img src="${esc(o.qr)}" alt="Mã QR chuyển khoản ${fmt(o.amount)}, nội dung ${esc(o.id)}" width="280" height="280">` : ''}
-      <div class="tv-qr-info">
-        <h3>Quét mã để thanh toán</h3>
-        <dl class="tv-kv">
-          ${o.bank ? `<dt>Ngân hàng</dt><dd>${esc(o.bank.name)}</dd><dt>Số tài khoản</dt><dd>${esc(o.bank.account)}</dd><dt>Chủ tài khoản</dt><dd>${esc(o.bank.holder)}</dd>` : ''}
-          <dt>Số tiền</dt><dd>${fmt(o.amount || 50000)}</dd>
-          <dt>Nội dung</dt><dd><b class="tv-memo">${esc(o.id)}</b></dd>
-        </dl>
-        <p class="tv-hint">Giữ đúng nội dung <b>${esc(o.id)}</b> để hệ thống nhận ra đơn của bạn. Trang này tự cập nhật khi tiền về.</p>
-        <p class="tv-wait"><span class="tv-dot"></span>Đang chờ thanh toán…</p>
-        <p class="tv-hint">Lưu đường link này để mở lại bài luận giải bất cứ lúc nào: <a href="${esc(link)}">${esc(link)}</a></p>
-      </div></div>`;
-  }
-
-  async function track(o) {
-    clearTimeout(pollTimer);
-    let s;
-    try {
-      const r = await fetch(`${API}/orders/${encodeURIComponent(o.id)}?k=${encodeURIComponent(o.token)}`);
-      s = await r.json();
-      if (r.status === 404) { store.put(keyOf(input), undefined); return renderPayFresh(); }
-      if (!r.ok) throw new Error(s.error);
-    } catch {
-      if (!pay.querySelector('.tv-qr')) showQr(o);
-      pollTimer = setTimeout(() => track(o), 8000);
-      return;
-    }
-    if (s.status === 'pending') {
-      if (!pay.querySelector('.tv-qr')) showQr({...o, amount: s.amount});
-      if (s.paid > 0) pay.querySelector('.tv-wait').innerHTML = `<span class="tv-dot"></span>Đã nhận ${fmt(s.paid)}, còn thiếu ${fmt(s.amount - s.paid)}.`;
-      pollTimer = setTimeout(() => track(o), 4000);
-    } else if (s.status === 'ready') {
-      showReading(s.reading, o);
-    } else if (s.status === 'writing') {
-      showWriting();
-      pollTimer = setTimeout(() => track(o), 6000);
-    } else {
-      write(o, s);
-    }
-  }
-  function renderPayFresh() { const u = new URL(location.href); u.searchParams.delete('don'); u.searchParams.delete('k'); history.replaceState(null, '', u); renderPay(); }
-
-  function showWriting() {
-    pay.innerHTML = `<div class="tv-offer tv-writing"><div><h3>Đã nhận thanh toán. Đang viết luận giải…</h3>
-      <p>Bài viết riêng cho lá số của bạn, thường mất một đến ba phút. Bạn cứ để trang mở.</p></div><span class="tv-spin" aria-hidden="true"></span></div>`;
-  }
-
-  async function write(o, s) {
-    if (s && s.status === 'failed' && s.error) {
-      pay.innerHTML = `<div class="tv-offer"><div><h3>Chưa viết xong bài luận giải</h3><p>${esc(s.error)} Bạn đã thanh toán, nên bấm thử lại không mất thêm phí.</p></div>
-        <div class="tv-offer-act"><button class="btn btn-primary" type="button">Viết lại</button><a class="nav-link" href="${ZALO}">Nhắn Zalo cho Rabbit Tarot</a></div></div>`;
-      pay.querySelector('button').addEventListener('click', () => write(o, null));
-      return;
-    }
-    showWriting();
-    try {
-      const r = await fetch(`${API}/orders/${encodeURIComponent(o.id)}/write?k=${encodeURIComponent(o.token)}`, {method: 'POST'});
-      const d = await r.json();
-      if (d.status === 'ready') return showReading(d.reading, o);
-      if (d.status === 'writing') { pollTimer = setTimeout(() => track(o), 6000); return; }
-      write(o, d);
-    } catch {
-      pollTimer = setTimeout(() => track(o), 8000);
-    }
-  }
-
-  function showReading(rd, o) {
-    const link = orderLink(o);
-    pay.innerHTML = `<div class="tv-summary"><p class="tv-lead">${esc(rd.summary || '')}</p>
-      <p class="tv-hint">Đường link để đọc lại: <a href="${esc(link)}">${esc(link)}</a></p></div>`;
-    const ids = rd.topics.map((t, k) => 'cd-' + (k + 1));
-    $('#tvToc').innerHTML = rd.topics.map((t, k) => `<li><a href="#${ids[k]}"><b>${k + 1}</b>${esc(t.title)}</a></li>`).join('');
-    $('#tvArticle').innerHTML = rd.topics.map((t, k) => `<section id="${ids[k]}" aria-labelledby="${ids[k]}-h"><span class="label">Luận giải</span>
-      <h3 id="${ids[k]}-h">${esc(t.title)}</h3>${t.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</section>`).join('')
-      + '<p class="tv-note">Tử Vi mô tả xu hướng, không phải sự kiện chắc chắn. Luận giải mang tính tham khảo, không thay thế tư vấn y tế, pháp lý hay tài chính.</p>';
-    $('#tvRead').hidden = false;
-    const links = [...$('#tvToc').querySelectorAll('a')];
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id));
-    }), {rootMargin: '-30% 0px -60% 0px'});
-    $('#tvArticle').querySelectorAll('section').forEach(sec => io.observe(sec));
+    $('#tvPay').innerHTML = `<div class="tv-offer"><div><h3>Luận giải chi tiết cho lá số này</h3>
+      <p>Rabbit Tarot đọc trọn lá số và viết riêng cho bạn mười chủ đề: tính cách, sự nghiệp, tài chính, tình duyên, gia đình, sức khỏe, đại vận và hai năm tới.</p></div>
+      <a class="btn btn-primary" href="${ZALO}">Đặt luận giải qua Zalo</a></div>`;
   }
 
   /* ---------------- start ---------------- */
   const fromUrl = readUrl();
-  if (fromUrl) { try { show(fromUrl, false); if (location.hash === '#luan-giai') $('#luan-giai').scrollIntoView(); } catch { /* ignore bad links */ } }
+  if (fromUrl) { try { show(fromUrl, false); } catch { /* ignore bad links */ } }
 })();
