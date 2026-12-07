@@ -9,6 +9,8 @@
 !/cms/
 !/content/
 !/.nojekyll
+# Tử Vi reading pages: readings are encrypted at build time; the plaintext stays local
+!/tu-vi/
 # Little Postcard (Healing): built in its own repo, copied here by its deploy step
 !/healing/
 /assets/rabbit-tarot-primary-emblem.png
