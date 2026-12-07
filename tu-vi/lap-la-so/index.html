@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lập lá số Tử Vi miễn phí — Rabbit Tarot</title>
+<meta name="description" content="Lập lá số Tử Vi Đẩu Số miễn phí theo Nam phái, giờ Việt Nam: 12 cung, chính tinh, phụ tinh, Tứ Hóa, đại vận và giải nghĩa cơ bản từng cung.">
+<meta property="og:title" content="Lập lá số Tử Vi miễn phí — Rabbit Tarot">
+<meta property="og:description" content="Nhập ngày giờ sinh để lập lá số 12 cung và đọc giải nghĩa cơ bản từng cung.">
+<link rel="icon" href="/assets/emblem-144.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/rabbit-tarot-tokens.css?v=2">
+<link rel="stylesheet" href="/tu-vi/assets/tu-vi.css?v=3">
+</head>
+<body>
+<a href="#main" class="sr-only skip">Bỏ qua tới nội dung chính</a>
+<header>
+  <nav class="nav container" aria-label="Điều hướng">
+    <a href="/" class="brand" aria-label="Rabbit Tarot — trang chủ"><img src="/assets/emblem-144.png" alt="" width="44" height="44"><span>Rabbit Tarot</span></a>
+    <div class="nav-right">
+      <a href="/tu-vi/" class="nav-link">Luận giải Tử Vi</a>
+      <a href="/tu-vi/nguon/" class="nav-link">Nguồn tham khảo</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="tv-hero container">
+    <span class="eyebrow">Lập lá số miễn phí</span>
+    <h1>Lập lá số Tử Vi</h1>
+    <p class="lead">Nhập ngày giờ sinh để lập lá số 12 cung theo Nam phái, giờ Việt Nam. Lá số được tính ngay trên trình duyệt của bạn, thông tin không gửi đi đâu.</p>
+
+    <form class="tv-form" id="tvForm" novalidate>
+      <div class="tv-field tv-field-wide">
+        <label for="fTen">Họ tên <span class="opt">(không bắt buộc)</span></label>
+        <input id="fTen" name="ten" type="text" autocomplete="name" maxlength="60" placeholder="Nguyễn Văn A">
+      </div>
+      <fieldset class="tv-field">
+        <legend>Giới tính</legend>
+        <div class="tv-seg">
+          <label><input type="radio" name="gt" value="nam"><span>Nam</span></label>
+          <label><input type="radio" name="gt" value="nu" checked><span>Nữ</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="tv-field">
+        <legend>Ngày sinh theo</legend>
+        <div class="tv-seg">
+          <label><input type="radio" name="lich" value="duong" checked><span>Dương lịch</span></label>
+          <label><input type="radio" name="lich" value="am"><span>Âm lịch</span></label>
+        </div>
+      </fieldset>
+      <div class="tv-field">
+        <label for="fNgay">Ngày sinh</label>
+        <div class="tv-date">
+          <input id="fNgay" name="ngay" type="number" inputmode="numeric" min="1" max="31" placeholder="Ngày" aria-label="Ngày" required>
+          <input id="fThang" name="thang" type="number" inputmode="numeric" min="1" max="12" placeholder="Tháng" aria-label="Tháng" required>
+          <input id="fNam" name="nam" type="number" inputmode="numeric" min="1900" max="2100" placeholder="Năm" aria-label="Năm" required>
+        </div>
+        <label class="tv-check" id="fNhuanWrap" hidden><input id="fNhuan" type="checkbox"> Tháng nhuận</label>
+      </div>
+      <div class="tv-field">
+        <label for="fGio">Giờ sinh</label>
+        <input id="fGio" name="gio" type="time" required>
+        <p class="tv-hint">Giờ đồng hồ lúc sinh. Sinh từ 23:00 vẫn tính là ngày đó, giờ Tý.</p>
+      </div>
+      <div class="tv-form-actions">
+        <button class="btn btn-primary" type="submit">Lập lá số</button>
+        <p class="err" id="tvFormErr" role="alert"></p>
+      </div>
+    </form>
+  </section>
+
+  <div id="tvResult" hidden>
+    <section class="container tv-res-head" aria-labelledby="resH">
+      <span class="eyebrow">Lá số của</span>
+      <h2 id="resH"></h2>
+      <dl class="tv-facts" id="tvFacts"></dl>
+    </section>
+
+    <section class="container tv-chart-sec" aria-labelledby="chartH">
+      <div class="tv-sec-head">
+        <div><span class="eyebrow">Lá số</span><h2 id="chartH">Mười hai cung</h2></div>
+        <p>Bấm vào từng cung để xem sao và giải nghĩa. Cung đang chọn viền đỏ; tam hợp tô nền; cung xung chiếu viền đen.</p>
+      </div>
+      <div class="tv-layout">
+        <div class="tv-chart" id="tvGrid">
+          <div class="tv-center">
+            <img class="tv-seal" src="/assets/emblem-144.png" alt="" width="40" height="40">
+            <div class="tv-name" id="tvCName"></div>
+            <div id="tvCLines"></div>
+            <div class="tv-legend" aria-hidden="true">
+              <span><i class="hoa loc">Lộc</i><i class="hoa quyen">Quyền</i><i class="hoa khoa">Khoa</i><i class="hoa ky">Kỵ</i></span>
+              <span><i class="tv-sw sel"></i>Đang chọn</span><span><i class="tv-sw trio"></i>Tam hợp</span><span><i class="tv-sw opp"></i>Xung chiếu</span>
+            </div>
+          </div>
+        </div>
+        <aside class="tv-panel" id="tvPanel" aria-live="polite">
+          <div class="tv-panel-head">
+            <span class="label">Cung đang xem</span>
+            <h3 id="tvPanelFn"></h3>
+            <p class="sub" id="tvPanelSub"></p>
+          </div>
+          <div class="tv-panel-body">
+            <dl class="tv-kv" id="tvPanelStars"></dl>
+            <div class="tv-reading" id="tvPanelReading"></div>
+          </div>
+          <div class="tv-steps">
+            <button type="button" id="tvPrev">← Cung trước</button>
+            <button type="button" id="tvNext">Cung sau →</button>
+          </div>
+        </aside>
+      </div>
+      <p class="tv-note-sm">Giải nghĩa ở trên là ý nghĩa phổ biến của từng sao, chưa xét sự phối hợp giữa các cung. Bảng miếu hãm và vài cách an sao phụ khác nhau giữa các sách; xem <a href="/tu-vi/nguon/">nguồn tham khảo</a>.</p>
+    </section>
+
+    <section class="container tv-reading-sec" aria-labelledby="readH" id="luan-giai">
+      <div class="tv-sec-head">
+        <div><span class="eyebrow">Luận giải đầy đủ</span><h2 id="readH">Đọc trọn lá số</h2></div>
+        <p>Mười chủ đề: tính cách, sự nghiệp, tài chính, tình duyên, gia đình, sức khỏe, đại vận, năm nay, năm sau và lời khuyên. Mỗi nhận định đều dẫn sao và cung làm căn cứ.</p>
+      </div>
+      <div id="tvPay"></div>
+      <div class="tv-read" id="tvRead" hidden>
+        <nav aria-label="Mục lục luận giải"><ol class="tv-toc" id="tvToc"></ol></nav>
+        <article class="tv-article" id="tvArticle"></article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container"><span>© 2026 Rabbit Tarot · <a href="/tu-vi/nguon/">Nguồn tham khảo</a></span><span>Tử Vi mang tính tham khảo, không thay thế tư vấn y tế, pháp lý hay tài chính.</span></div>
+</footer>
+
+<script src="/assets/site-config.js?v=2"></script>
+<script src="/tu-vi/assets/tu-vi-engine.js?v=1"></script>
+<script src="/tu-vi/assets/tu-vi-meanings.js?v=1"></script>
+<script src="/tu-vi/assets/tu-vi-lap.js?v=1" defer></script>
+</body>
+</html>
