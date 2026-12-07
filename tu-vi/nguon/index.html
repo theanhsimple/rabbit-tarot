@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguồn tham khảo Tử Vi — Rabbit Tarot</title>
+<meta name="description" content="Sách Tử Vi Đẩu Số, thuật toán âm lịch và mã nguồn mà Rabbit Tarot dùng để lập và luận giải lá số, cùng các thuật ngữ cơ bản.">
+<link rel="icon" href="/assets/emblem-144.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/rabbit-tarot-tokens.css?v=2">
+<link rel="stylesheet" href="/tu-vi/assets/tu-vi.css?v=4">
+<style>
+.src-sec{padding:var(--space-12) 0;border-top:var(--border-strong)}
+.src-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12);align-items:end;margin-bottom:var(--space-8)}
+.src-head h2{margin-top:var(--space-3)}
+.src-head p{font-size:var(--text-md);color:var(--color-muted-ink)}
+.src-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6) var(--space-12)}
+.src-list li{padding-top:var(--space-4);border-top:var(--border-subtle)}
+.src-list h3{font-size:var(--display-xs);margin-bottom:var(--space-1)}
+.src-list .by{font-size:var(--text-sm);color:var(--color-muted-ink);margin-bottom:var(--space-2)}
+.src-list p{font-size:var(--text-md)}
+.src-list a{color:var(--color-ink)}
+.src-rules{list-style:none;display:grid;gap:0;border-top:var(--border-subtle);max-width:52rem}
+.src-rules li{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--space-6);padding:var(--space-4) 0;border-bottom:var(--border-subtle);font-size:var(--text-md)}
+.src-rules b{font-weight:500}
+.src-gloss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6) var(--space-8)}
+.src-gloss dt{font-family:var(--font-display);font-size:var(--display-xs);font-weight:500}
+.src-gloss dd{font-size:var(--text-md);color:var(--color-muted-ink);margin-top:var(--space-1)}
+.src-cta{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}
+@media (max-width:820px){
+ .src-head,.src-list{grid-template-columns:1fr;gap:var(--space-4)}
+ .src-rules li{grid-template-columns:1fr;gap:var(--space-1)}
+ .src-gloss{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.src-gloss{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a href="#main" class="sr-only skip">Bỏ qua tới nội dung chính</a>
+<header>
+  <nav class="nav container" aria-label="Điều hướng">
+    <a href="/" class="brand" aria-label="Rabbit Tarot — trang chủ"><img src="/assets/emblem-144.png" alt="" width="44" height="44"><span>Rabbit Tarot</span></a>
+    <div class="nav-right">
+      <a href="/tu-vi/" class="nav-link">Luận giải Tử Vi</a>
+      <a href="/tu-vi/lap-la-so/" class="nav-link">Lập lá số</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="tv-hero container">
+    <span class="eyebrow">Tử Vi Đẩu Số</span>
+    <h1>Nguồn tham khảo</h1>
+    <p class="lead">Những cuốn sách, thuật toán và mã nguồn mà Rabbit Tarot dựa vào để lập và luận giải lá số. Trang này chỉ dẫn tên sách và tác giả; bạn tìm đọc bản in hoặc bản dịch được phép phát hành.</p>
+    <div class="src-cta">
+      <a class="btn btn-primary" href="/tu-vi/lap-la-so/">Lập lá số miễn phí</a>
+      <a class="btn btn-secondary" href="/tu-vi/">Luận giải riêng cho bạn</a>
+    </div>
+  </section>
+
+  <section class="src-sec container" aria-labelledby="booksH">
+    <div class="src-head">
+      <div><span class="eyebrow">Sách</span><h2 id="booksH">Sách Tử Vi nền tảng</h2></div>
+      <p>Các sách kinh điển và sách tiếng Việt được giới nghiên cứu Tử Vi ở Việt Nam dùng rộng rãi. Các sách đôi khi khác nhau về bảng miếu hãm và cách an vài sao phụ.</p>
+    </div>
+    <ul class="src-list">
+      <li><h3>Tử Vi Đẩu Số Toàn Thư</h3><p class="by">Tương truyền của Hi Di Trần Đoàn · bản dịch tiếng Việt của Vũ Tài Lục</p><p>Bộ sách gốc của môn Tử Vi Đẩu Số, ghi các phú đoán, cách cục và tính chất của sao. Hầu hết sách Tử Vi về sau đều dẫn từ đây.</p></li>
+      <li><h3>Tử Vi Đẩu Số Tân Biên</h3><p class="by">Vân Đằng Thái Thứ Lang</p><p>Sách tiếng Việt kinh điển, trình bày cách an sao và luận đoán theo lối Việt Nam, thường được coi là gốc của Nam phái.</p></li>
+      <li><h3>Tử Vi Nghiệm Lý Toàn Thư</h3><p class="by">Thiên Lương</p><p>Tổng hợp kinh nghiệm luận đoán qua nhiều lá số thực tế, chú trọng cách phối hợp sao và cung.</p></li>
+      <li><h3>Tử Vi Chỉ Nam</h3><p class="by">Song An Đỗ Văn Lưu</p><p>Sách hướng dẫn có hệ thống, từ cách lập lá số đến luận đoán từng cung, hợp cho người mới học.</p></li>
+      <li><h3>Tử Vi Hàm Số</h3><p class="by">Nguyễn Phát Lộc</p><p>Tiếp cận Tử Vi theo lối phân tích, đi sâu vào ý nghĩa và sự tương tác giữa các sao.</p></li>
+    </ul>
+  </section>
+
+  <section class="src-sec container" aria-labelledby="calcH">
+    <div class="src-head">
+      <div><span class="eyebrow">Cách tính</span><h2 id="calcH">Lịch và cách an sao</h2></div>
+      <p>Công cụ <a href="/tu-vi/lap-la-so/">lập lá số</a> chạy ngay trên trình duyệt. Đây là các quy ước nó dùng.</p>
+    </div>
+    <ul class="src-list">
+      <li><h3>Thuật toán âm lịch Việt Nam</h3><p class="by">Hồ Ngọc Đức (2006), dựa trên Jean Meeus, <i>Astronomical Algorithms</i> (1998)</p><p>Đổi dương lịch sang âm lịch theo múi giờ Việt Nam (UTC+7). Âm lịch Việt Nam đôi khi lệch một ngày hoặc một tháng so với lịch Trung Quốc (UTC+8), ví dụ Tết năm 1985.</p></li>
+      <li><h3>lasotuvi</h3><p class="by"><a href="https://github.com/doanguyen/lasotuvi" rel="noopener">github.com/doanguyen/lasotuvi</a> · giấy phép MIT</p><p>Chương trình an sao Tử Vi mã nguồn mở của Việt Nam. Rabbit Tarot chuyển sang JavaScript, sửa cách an Hỏa Tinh, Linh Tinh (tuổi Tỵ, Dậu, Sửu), Thiên Giải và Phá Toái cho đúng sách, rồi đối chiếu với lá số lập tay.</p></li>
+    </ul>
+    <ul class="src-rules" style="margin-top:var(--space-8)">
+      <li><b>Trường phái</b><span>Nam phái, an khoảng 110 sao: 14 chính tinh, vòng Lộc Tồn, Thái Tuế, Tràng Sinh, lục cát, lục sát, Tứ Hóa và các phụ tinh thường dùng.</span></li>
+      <li><b>Giờ sinh</b><span>Giờ Việt Nam. Giờ Tý từ 23:00 đến 00:59; sinh sau 23:00 vẫn tính là ngày đó.</span></li>
+      <li><b>Tháng nhuận</b><span>Tính như tháng chính cùng số.</span></li>
+      <li><b>Tứ Hóa</b><span>Theo can năm sinh: Giáp Liêm Phá Vũ Dương, Ất Cơ Lương Vi Nguyệt, Bính Đồng Cơ Xương Liêm, Đinh Nguyệt Đồng Cơ Cự, Mậu Tham Nguyệt Bật Cơ, Kỷ Vũ Tham Lương Khúc, Canh Nhật Vũ Đồng Âm, Tân Cự Nhật Khúc Xương, Nhâm Lương Vi Phủ Vũ, Quý Phá Cự Âm Tham.</span></li>
+      <li><b>Đại vận, tiểu hạn</b><span>Đại vận khởi từ cung Mệnh theo số Cục; Dương Nam, Âm Nữ đi thuận, Âm Nam, Dương Nữ đi nghịch. Tiểu hạn khởi theo tam hợp tuổi, nam thuận nữ nghịch.</span></li>
+      <li><b>Miếu, hãm</b><span>Theo bảng phổ biến của Nam phái. Một vài sao, như Thiên Phủ hay Vũ Khúc ở Tỵ, các sách ghi khác nhau.</span></li>
+    </ul>
+  </section>
+
+  <section class="src-sec container" aria-labelledby="glossH">
+    <div class="src-head">
+      <div><span class="eyebrow">Thuật ngữ</span><h2 id="glossH">Đọc lá số cần biết</h2></div>
+      <p>Những khái niệm xuất hiện trên lá số và trong bài luận giải.</p>
+    </div>
+    <dl class="src-gloss">
+      <div><dt>Mệnh và Thân</dt><dd>Mệnh là bản chất, thiên về nửa đầu đời. Thân là phần hậu vận và cách mình hành động, nằm ở một trong sáu cung.</dd></div>
+      <div><dt>Cục</dt><dd>Ngũ hành của cung Mệnh (Thủy nhị, Mộc tam, Kim tứ, Thổ ngũ, Hỏa lục), quyết định tuổi bắt đầu đại vận.</dd></div>
+      <div><dt>Bản mệnh</dt><dd>Ngũ hành nạp âm của năm sinh, như Kiếm Phong Kim. Mệnh sinh Cục hay Cục sinh Mệnh cho biết sự thuận lợi chung.</dd></div>
+      <div><dt>Chính tinh</dt><dd>14 sao chính quyết định tính chất cung: Tử Vi, Thiên Cơ, Thái Dương, Vũ Khúc, Thiên Đồng, Liêm Trinh, Thiên Phủ, Thái Âm, Tham Lang, Cự Môn, Thiên Tướng, Thiên Lương, Thất Sát, Phá Quân.</dd></div>
+      <div><dt>Miếu, vượng, đắc, bình, hãm</dt><dd>Độ sáng của sao ở từng cung, từ mạnh nhất đến yếu nhất. Sao sáng phát huy mặt tốt, sao hãm dễ lộ mặt xấu.</dd></div>
+      <div><dt>Tứ Hóa</dt><dd>Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ: bốn biến hóa theo can năm sinh, chỉ chỗ được lộc, có quyền, có danh và chỗ vướng mắc.</dd></div>
+      <div><dt>Tam hợp, xung chiếu</dt><dd>Mỗi cung chịu ảnh hưởng của hai cung tam hợp (cách 4 cung) và cung đối diện. Đọc một cung luôn phải xem cả bốn.</dd></div>
+      <div><dt>Tuần, Triệt</dt><dd>Hai vùng làm giảm sức của sao trong cung, cả tốt lẫn xấu. Triệt mạnh thời trẻ, Tuần ảnh hưởng lâu hơn.</dd></div>
+      <div><dt>Vô chính diệu</dt><dd>Cung không có chính tinh, mượn chính tinh cung đối diện để luận.</dd></div>
+      <div><dt>Đại vận</dt><dd>Mỗi chặng 10 năm đi qua một cung, cho biết chủ đề lớn của giai đoạn đó.</dd></div>
+      <div><dt>Tiểu hạn, lưu Thái Tuế</dt><dd>Cung ứng với từng năm: tiểu hạn theo tuổi, lưu Thái Tuế theo địa chi của năm đang xem.</dd></div>
+      <div><dt>Lục sát</dt><dd>Kình Dương, Đà La, Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh: sáu sao gây trở ngại, nhưng đắc địa lại cho sức bật.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="container"><span>© 2026 Rabbit Tarot</span><span>Tử Vi mang tính tham khảo, không thay thế tư vấn y tế, pháp lý hay tài chính.</span></div>
+</footer>
+</body>
+</html>
