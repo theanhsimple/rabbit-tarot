@@ -8,7 +8,19 @@
       "logo": "assets/emblem-144.png",
       "ctaLabel": "Đặt lịch",
       "ctaLabelMobile": "Đặt lịch qua Zalo",
-      "ctaHref": "#zalo"
+      "ctaHref": "#zalo",
+      "links": [
+        {
+          "label": "Healing",
+          "href": "/healing/",
+          "after": "#daily"
+        },
+        {
+          "label": "Tử Vi",
+          "href": "/tu-vi/",
+          "after": "#daily"
+        }
+      ]
     },
     "seo": {
       "title": "Rabbit Tarot — Tarot để suy ngẫm",

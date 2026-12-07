@@ -355,8 +355,16 @@
       card: id => deck.find(c => c.id === id),
       wizard: wiz ? wiz[1].trim() : ''
     };
-    const nav = navLinks(sections);
     const h = st.header || {};
+    // section links, plus extra page links from settings.header.links ({label, href, after?: '#anchor'})
+    const nav = navLinks(sections);
+    (h.links || []).filter(l => l && l.label && l.href).forEach(l => {
+      const item = {label: l.label, href: safeUrl(l.href), extra: l.after || ''};
+      let i = l.after ? nav.findIndex(n => n.href === l.after) : -1;
+      if (i < 0) { nav.push(item); return; }
+      while (nav[i + 1] && nav[i + 1].extra === l.after) i++;
+      nav.splice(i + 1, 0, item);
+    });
     const f = st.footer || {};
     const seo = st.seo || {};
     const base = (seo.canonical || '').replace(/\/+$/, '');

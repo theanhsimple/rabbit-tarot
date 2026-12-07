@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luận giải Tử Vi — Rabbit Tarot</title>
+<meta name="description" content="Luận giải lá số Tử Vi Đẩu Số riêng cho bạn: lá số 12 cung, luận giải từng cung, đại vận và hai năm tới, đặt trên một trang riêng khóa bằng mật khẩu.">
+<link rel="canonical" href="https://rabbittarot.io.vn/tu-vi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rabbit Tarot">
+<meta property="og:title" content="Luận giải Tử Vi — Rabbit Tarot">
+<meta property="og:description" content="Lá số 12 cung, luận giải từng cung, đại vận và hai năm tới, trên một trang riêng khóa bằng mật khẩu.">
+<meta property="og:url" content="https://rabbittarot.io.vn/tu-vi/">
+<meta property="og:image" content="https://rabbittarot.io.vn/assets/emblem-880.png">
+<link rel="icon" href="/assets/emblem-144.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/rabbit-tarot-tokens.css?v=2">
+<link rel="stylesheet" href="/tu-vi/assets/tu-vi.css?v=2">
+<style>
+.tvl-hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-16);align-items:center;padding:var(--space-16) 0 var(--space-22)}
+.tvl-hero h1{margin:var(--space-4) 0 var(--space-6)}
+.tvl-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}
+.tvl-demo{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);aspect-ratio:1;border:var(--border-strong);background:var(--color-white)}
+.tvl-demo span{display:flex;flex-direction:column;justify-content:space-between;padding:var(--space-2) var(--space-3);border:var(--border-subtle);margin:-.5px;font-size:var(--text-xs);color:var(--color-muted-ink)}
+.tvl-demo span b{font-family:var(--font-display);font-size:1.125rem;font-weight:500;color:var(--color-ink)}
+.tvl-demo span.m{box-shadow:inset 0 0 0 2px var(--color-vermilion);position:relative;z-index:1}
+.tvl-demo span.m b{color:var(--color-vermilion)}
+.tvl-demo span.t{background:var(--color-paper)}
+.tvl-demo .c{grid-column:2 / 4;grid-row:2 / 4;align-items:center;justify-content:center;text-align:center;gap:var(--space-2);background:var(--color-ivory)}
+.tvl-demo .c img{width:48px;height:48px}
+.tvl-demo .c i{font-family:var(--font-display);font-style:italic;font-size:var(--display-xs);color:var(--color-ink)}
+.tvl-sec{padding:var(--space-16) 0;border-top:var(--border-strong)}
+.tvl-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-12);align-items:end;margin-bottom:var(--space-12)}
+.tvl-head h2{margin-top:var(--space-4)}
+.tvl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6);list-style:none}
+.tvl-grid li{padding-top:var(--space-4);border-top:var(--border-subtle)}
+.tvl-grid h3{font-size:var(--display-xs);margin-bottom:var(--space-2)}
+.tvl-grid p{font-size:var(--text-md);color:var(--color-muted-ink)}
+.tvl-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8)}
+.tvl-steps li{display:grid;grid-template-columns:40px 1fr;gap:var(--space-3)}
+.tvl-steps b{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:var(--display-md);line-height:1;color:var(--color-vermilion)}
+.tvl-steps h3{font-size:var(--display-xs);margin-bottom:var(--space-2)}
+.tvl-steps p{font-size:var(--text-md);color:var(--color-muted-ink)}
+.tvl-open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12);align-items:center;padding:var(--space-12);background:var(--color-paper);border-radius:var(--radius-md)}
+.tvl-open h2{font-size:var(--display-md);margin-bottom:var(--space-3)}
+.tvl-open p{font-size:var(--text-md);color:var(--color-muted-on-paper)}
+.tvl-open form{display:flex;gap:var(--space-2)}
+.tvl-open input{flex:1;min-width:0;min-height:48px;padding:0 var(--space-4);background:var(--color-white);border:1px solid var(--color-stone);border-radius:var(--radius-sm)}
+.tvl-open input:focus{outline:none;border-color:var(--color-ink)}
+.tvl-open .err{margin-top:var(--space-2);font-size:var(--text-sm);color:var(--color-vermilion);min-height:1.4em}
+.tvl-note{margin-top:var(--space-8);font-size:var(--text-sm);color:var(--color-muted-ink);max-width:var(--measure)}
+.nav-right{display:flex;align-items:center;gap:var(--space-6)}
+@media (max-width:1000px){.tvl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){
+  .tvl-hero{grid-template-columns:1fr;gap:var(--space-8);padding:var(--space-8) 0 var(--space-12)}
+  .tvl-demo{max-width:420px}
+  .tvl-head,.tvl-steps,.tvl-open{grid-template-columns:1fr;gap:var(--space-6)}
+  .tvl-open{padding:var(--space-8) var(--space-6)}
+  .nav-right .nav-link{display:none}
+}
+@media (max-width:560px){
+  .tvl-grid{grid-template-columns:1fr}
+  .tvl-open form{flex-direction:column}
+  .tvl-demo span{padding:6px;font-size:.625rem}
+  .tvl-demo span b{font-size:.875rem}
+  .nav-right .btn{min-height:40px;padding:0 var(--space-4);font-size:var(--text-sm)}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="sr-only skip">Bỏ qua tới nội dung chính</a>
+<header>
+  <nav class="nav container" aria-label="Điều hướng">
+    <a href="/" class="brand" aria-label="Rabbit Tarot — trang chủ"><img src="/assets/emblem-144.png" alt="" width="44" height="44"><span>Rabbit Tarot</span></a>
+    <div class="nav-right">
+      <a href="/" class="nav-link">← Về trang chủ</a>
+      <a href="/#zalo" class="btn btn-primary">Đặt lịch qua Zalo</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="container">
+  <section class="tvl-hero" aria-labelledby="heroH">
+    <div>
+      <span class="eyebrow">Tử Vi Đẩu Số</span>
+      <h1 id="heroH">Luận giải lá số Tử Vi</h1>
+      <p class="lead">Một bản luận giải viết riêng cho lá số của bạn: từng cung, từng đại vận và hai năm tới. Kết quả nằm trên một trang riêng, khóa bằng mật khẩu chỉ bạn có.</p>
+      <div class="tvl-actions">
+        <a href="/#zalo" class="btn btn-primary">Đặt luận giải qua Zalo</a>
+        <a href="#open" class="btn btn-secondary">Mở lá số của bạn</a>
+      </div>
+    </div>
+    <div class="tvl-demo" aria-hidden="true">
+      <span><em>Tỵ</em><b>Phụ Mẫu</b></span><span><em>Ngọ</em><b>Phúc Đức</b></span><span><em>Mùi</em><b>Điền Trạch</b></span><span class="t"><em>Thân</em><b>Quan Lộc</b></span>
+      <span class="m"><em>Thìn</em><b>Mệnh</b></span><span class="c"><img src="/assets/emblem-144.png" alt="" width="48" height="48"><i>Mười hai cung</i></span><span><em>Dậu</em><b>Nô Bộc</b></span>
+      <span><em>Mão</em><b>Huynh Đệ</b></span><span class="t"><em>Tuất</em><b>Thiên Di</b></span>
+      <span><em>Dần</em><b>Phu Thê</b></span><span><em>Sửu</em><b>Tử Tức</b></span><span class="t"><em>Tý</em><b>Tài Bạch</b></span><span><em>Hợi</em><b>Tật Ách</b></span>
+    </div>
+  </section>
+
+  <section class="tvl-sec" aria-labelledby="getH">
+    <div class="tvl-head">
+      <div><span class="eyebrow">Bạn nhận được gì</span><h2 id="getH">Một lá số để đọc lại nhiều lần</h2></div>
+      <p class="lead">Lá số được lập theo giờ Việt Nam và hệ an sao Nam phái. Mỗi nhận định đều chỉ rõ sao, cung làm căn cứ.</p>
+    </div>
+    <ul class="tvl-grid">
+      <li><h3>Lá số 12 cung</h3><p>Khung lá số tương tác: bấm vào một cung để thấy sao, tam hợp và cung xung chiếu.</p></li>
+      <li><h3>Luận giải từng cung</h3><p>Mệnh, Thân, Quan Lộc, Tài Bạch, Phu Thê và các cung còn lại, mỗi cung một đoạn riêng.</p></li>
+      <li><h3>Mười chủ đề</h3><p>Tính cách, sự nghiệp, tài chính, tình duyên, gia đình, sức khỏe và kết luận tổng thể.</p></li>
+      <li><h3>Đại vận và hai năm tới</h3><p>Từng chặng 10 năm của cuộc đời, cùng phân tích riêng cho năm nay và năm sau.</p></li>
+    </ul>
+  </section>
+
+  <section class="tvl-sec" aria-labelledby="howH">
+    <div class="tvl-head">
+      <div><span class="eyebrow">Cách thực hiện</span><h2 id="howH">Ba bước</h2></div>
+    </div>
+    <ol class="tvl-steps">
+      <li><b>1</b><div><h3>Gửi thông tin qua Zalo</h3><p>Họ tên, giới tính, ngày giờ sinh dương lịch và nơi sinh. Giờ sinh càng chính xác, lá số càng đúng.</p></div></li>
+      <li><b>2</b><div><h3>Rabbit Tarot lập lá số</h3><p>Quy đổi âm lịch, an sao, đối chiếu các trường phái rồi viết luận giải.</p></div></li>
+      <li><b>3</b><div><h3>Nhận link và mật khẩu</h3><p>Bạn nhận đường link trang lá số và một mật khẩu riêng để mở phần luận giải.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="tvl-sec" id="open" aria-labelledby="openH">
+    <div class="tvl-open">
+      <div>
+        <h2 id="openH">Mở lá số của bạn</h2>
+        <p>Nhập mã lá số Rabbit Tarot gửi cho bạn, thường là họ tên viết không dấu, ví dụ <i>nguyen-van-a</i>.</p>
+      </div>
+      <div>
+        <form id="openForm" novalidate>
+          <label class="sr-only" for="code">Mã lá số</label>
+          <input id="code" name="code" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Mã lá số">
+          <button class="btn btn-primary" type="submit">Mở lá số</button>
+        </form>
+        <p class="err" id="openErr" role="alert"></p>
+      </div>
+    </div>
+    <p class="tvl-note">Tử Vi mô tả xu hướng, không phải sự kiện chắc chắn. Luận giải mang tính tham khảo, không thay thế tư vấn y tế, pháp lý hay tài chính.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="container"><span>© 2026 Rabbit Tarot</span><span>Tử Vi mang tính tham khảo, không thay thế tư vấn y tế, pháp lý hay tài chính.</span></div>
+</footer>
+
+<script>
+(() => {
+  const form = document.getElementById('openForm'), input = document.getElementById('code'), err = document.getElementById('openErr');
+  const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const s = slug(input.value);
+    if (!s || s === 'assets') { err.textContent = 'Bạn chưa nhập mã lá số.'; input.focus(); return; }
+    err.textContent = '';
+    const url = `/tu-vi/${s}/`;
+    try {
+      const r = await fetch(url, {method: 'HEAD', cache: 'no-store'});
+      if (r.ok) { location.href = url; return; }
+    } catch (_) { location.href = url; return; }
+    err.textContent = 'Không tìm thấy lá số với mã này. Kiểm tra lại mã Rabbit Tarot đã gửi cho bạn.';
+  });
+})();
+</script>
+</body>
+</html>
