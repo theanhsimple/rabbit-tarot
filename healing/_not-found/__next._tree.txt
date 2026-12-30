@@ -1,4 +1,4 @@
-:HL["/healing/_next/static/chunks/0tj5r1rv3mh_n.css","style"]
+:HL["/healing/_next/static/chunks/457cy_6vijpbh.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"SnzMyP8jlYS_ALpXOPtKT","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"YDCD_OpEJnwXk6bjdG0Je","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
