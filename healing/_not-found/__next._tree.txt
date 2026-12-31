@@ -1,4 +1,4 @@
 :HL["/healing/_next/static/chunks/1m_1zhe_h-okg.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"qNaHAY_Hny_gHHX-BJivH","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"8EUhbmxvBatB7OPaUuxGI","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
